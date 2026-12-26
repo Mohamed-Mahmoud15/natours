@@ -7450,7 +7450,7 @@ exports.displayMap = void 0;
 const displayMap = locations => {
   // creates the map, passing your access token to associate it with your Mapbox account, and setting the container, initial center, and zoom level
   const map = new mapboxgl.Map({
-    accessToken: "pk.eyJ1IjoibW9oYW1lZDUxMDE1MjYiLCJhIjoiY214d3oyczcxMDIzbjMwc2dzbDkzY2l3eiJ9.1S3JQqCFd-fb1qmJK5Ei4g",
+    accessToken: undefined,
     container: "map",
     // container ID
     style: "mapbox://styles/mohamed5101526/c24wlr25k0ykasjfy2ig7e85a",
@@ -7636,7 +7636,7 @@ var parent = module.bundle.parent;
 if ((!parent || !parent.isParcelRequire) && typeof WebSocket !== 'undefined') {
   var hostname = "" || location.hostname;
   var protocol = location.protocol === 'https:' ? 'wss' : 'ws';
-  var ws = new WebSocket(protocol + '://' + hostname + ':' + "59687" + '/');
+  var ws = new WebSocket(protocol + '://' + hostname + ':' + "64582" + '/');
   ws.onmessage = function (event) {
     checkedAssets = {};
     assetsToAccept = [];
