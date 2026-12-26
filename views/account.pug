@@ -1,0 +1,59 @@
+extends base
+
+//- ===== Mixins =====
+mixin navItem(link, text, icon, active)
+  li(class=active ? 'side-nav--active' : '')
+    a(href=link)
+      svg
+        use(xlink:href=`/img/icons.svg#icon-${icon}`)
+      | #{text}
+
+mixin formGroup(label, id, type, groupClass)
+  .form__group(class=groupClass)
+    label.form__label(for=id)= label
+    input.form__input(id=id, type=type, required)&attributes(attributes)
+
+//- ===== Page =====
+block content
+  main.main
+    .user-view
+      nav.user-view__menu
+        ul.side-nav
+          +navItem('#', 'Settings', 'settings', true)
+          +navItem('/my-tours', 'My bookings', 'briefcase')
+          +navItem('/my-reviews', 'My reviews', 'star')
+          +navItem('#', 'Billing', 'credit-card')
+
+        - if(user.role === 'admin')
+            .admin-nav
+              h5.admin-nav__heading Admin
+              ul.side-nav
+                +navItem('#', 'Manage tours', 'map')
+                +navItem('#', 'Manage users', 'users')
+                +navItem('#', 'Manage reviews', 'star')
+                +navItem('#', 'Manage bookings', 'briefcase')
+
+      .user-view__content
+        .user-view__form-container
+          h2.heading-secondary.ma-bt-md Your account settings
+          -// form.form.form-user-data(action='/submit-user-data' method='POST')
+            form.form.form-user-data
+              +formGroup('Name', 'name', 'text')(value= user.name, name='name')
+              +formGroup('Email address', 'email', 'email', 'ma-bt-md')(value= user.email,name='email')
+              .form__group.form__photo-upload
+                img.form__user-photo(src=`/img/users/${user.photo}`, alt=`${user.name} photo`)
+                input.form__upload(type='file',accept='image/*',id='photo',name='photo')
+                label(for='photo') Choose new photo
+              .form__group.right
+                button.btn.btn--small.btn--green Save settings
+
+        .line &nbsp;
+
+        .user-view__form-container
+          h2.heading-secondary.ma-bt-md Password change
+          form.form.form-user-settings
+            +formGroup('Current password', 'password-current', 'password')(placeholder='••••••••', minlength='8')
+            +formGroup('New password', 'password', 'password')(placeholder='••••••••', minlength='8')
+            +formGroup('Confirm password', 'password-confirm', 'password', 'ma-bt-lg')(placeholder='••••••••', minlength='8')
+            .form__group.right
+              button.btn.btn--small.btn--green Save password

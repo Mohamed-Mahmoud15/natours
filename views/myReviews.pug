@@ -1,0 +1,20 @@
+extends base
+
+block content
+  main.main
+    .reviews-page
+      h2.heading-secondary.ma-bt-lg My Reviews
+      if !reviews.length
+        p.reviews-empty You have no reviews yet.
+      else
+        .reviews-grid
+          each r in reviews
+            form.form.form--review.review-box(data-id=r.id)
+              h3.review-box__title= r.tour ? r.tour.name : 'Deleted tour'
+              .form__group
+                label.form__label Rating (1-5)
+                input.form__input(type='number', name='rating', min='1', max='5', value=r.rating, required)
+              .form__group
+                label.form__label Review
+                textarea.form__input(name='review', required)= r.review
+              button.btn.btn--small.btn--green Save
