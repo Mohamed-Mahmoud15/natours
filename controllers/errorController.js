@@ -59,9 +59,7 @@ const handleCastError = (err) => {
 
 const handleDuplicateError = (err) => {
   const field = Object.keys(err.keyValue)[0];
-  console.log(field);
   const value = err.keyValue[field];
-  console.log(value);
 
   const message = `Duplicate value "${value}" for field "${field}". Please use another value.`;
 

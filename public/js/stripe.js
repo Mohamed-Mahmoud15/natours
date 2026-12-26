@@ -8,6 +8,6 @@ export const bookTour = catchAsync(async (tourId) => {
     window.location.assign(res.data.session.url);
   } catch (err) {
     console.error(err);
-    showAlert("error", err.response?.data?.message || err.message);
+    showAlert("error", err.response ? err.response.data.message : err.message);
   }
 });

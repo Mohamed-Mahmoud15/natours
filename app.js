@@ -7,6 +7,7 @@ const mongoSanitize = require("express-mongo-sanitize");
 const xss = require("xss-clean");
 const rateLimit = require("express-rate-limit");
 const morgan = require("morgan");
+const compression = require("compression");
 const AppError = require("./utils/AppError");
 const globalErrorHandler = require("./controllers/errorController");
 const app = express();
@@ -14,7 +15,6 @@ const app = express();
 app.set("view engine", "pug");
 app.set("views", path.join(__dirname, "views"));
 //serving static files
-app.use(express.static(path.join(__dirname, "public")));
 
 app.set("query parser", "extended");
 
@@ -85,8 +85,10 @@ app.use(
       "price",
     ],
   }),
-);
+); 
 
+app.use(compression());
+app.use(express.static(path.join(__dirname, "public")));
 //Routes
 app.use("/", viewRoute);
 app.use("/api/v1/tours", toursRouter);

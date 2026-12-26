@@ -6,7 +6,7 @@ export const updateReview = async (id, data) => {
     await axios.patch(`/api/v1/reviews/${id}`, data);
     showAlert("success", "Review updated!");
   } catch (err) {
-    showAlert("error", err.response?.data?.message || err.message);
+    showAlert("error", err.response ? err.response.data.message : err.message);
   }
 };
 
@@ -16,6 +16,6 @@ export const createReview = async (tourId, data) => {
     showAlert("success", "Review added!");
     window.setTimeout(() => location.reload(), 1500);
   } catch (err) {
-    showAlert("error", err.response?.data?.message || err.message);
+    showAlert("error", err.response ? err.response.data.message : err.message);
   }
 };
