@@ -1,0 +1,24 @@
+extends base
+
+block content
+  main.main
+    .manage
+      h2.heading-secondary.ma-bt-lg= title
+      .manage__scroll
+        table.manage__table
+          thead
+            tr
+              th Info
+              each f in fields
+                th= f
+              th Actions
+          tbody
+            each row in rows
+              tr(data-id=row.id data-resource=name)
+                td= row.info
+                each v in row.values
+                  td
+                    input.form__input(name=v.key value=String(v.value))
+                td.manage__actions
+                  button.btn.btn--small.btn--green.js-save Save
+                  button.btn.btn--small.btn--white.js-delete Delete
