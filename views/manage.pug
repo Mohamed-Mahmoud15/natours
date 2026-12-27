@@ -15,10 +15,10 @@ block content
           tbody
             each row in rows
               tr(data-id=row.id data-resource=name)
-                td= row.info
+                td.manage__info(data-label='Info')= row.info
                 each v in row.values
-                  td
-                    input.form__input(name=v.key value=String(v.value))
+                  td(data-label=v.key)
+                    input.form__input(name=v.key value=String(v.value) aria-label=v.key)
                 td.manage__actions
                   button.btn.btn--small.btn--green.js-save Save
                   button.btn.btn--small.btn--white.js-delete Delete

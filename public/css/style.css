@@ -1698,3 +1698,68 @@ img {
     justify-content: center;
   }
 }
+
+/* Manage pages responsive  */
+@media (max-width: 56.25em) {
+  .manage__scroll {
+    overflow: visible;
+  }
+
+  .manage__table,
+  .manage__table tbody,
+  .manage__table tr,
+  .manage__table td {
+    display: block;
+    width: 100%;
+  }
+
+  .manage__table {
+    background: transparent;
+  }
+  .manage__table thead {
+    display: none;
+  }
+
+  .manage__table tr {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.08);
+  }
+
+  .manage__table td {
+    border: none;
+    padding: 0.6rem 0;
+  }
+
+  .manage__table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 0.4rem;
+  }
+
+  .manage__table td.manage__info:empty {
+    display: none;
+  }
+  .manage__table .form__input {
+    min-width: 0;
+    font-size: 1.6rem;
+  }
+
+  .manage__table td.manage__actions {
+    display: flex;
+    gap: 1rem;
+    padding-top: 1.2rem;
+  }
+  .manage__actions .btn {
+    flex: 1;
+  }
+  .manage__actions .btn--white {
+    border: 1px solid #ddd;
+  }
+}
