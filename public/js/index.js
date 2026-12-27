@@ -6,6 +6,7 @@ import { login, logout } from "./login";
 import { updateSettings } from "./updateSettings";
 import { displayMap } from "./mapbox";
 import { updateReview, createReview } from "./review";
+import { initAdmin } from "./admin";
 
 //Dom Elements
 const mapBox = document.getElementById("map");
@@ -109,3 +110,6 @@ import { showAlert } from "./alerts";
 
 const alertMessage = document.body.dataset.alert;
 if (alertMessage) showAlert("success", alertMessage);
+
+//admin
+initAdmin();

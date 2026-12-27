@@ -1390,6 +1390,32 @@ body {
   margin-top: auto;
 }
 
+.manage {
+  max-width: 120rem;
+  margin: 0 auto;
+}
+.manage__scroll {
+  overflow-x: auto;
+}
+.manage__table {
+  width: 100%;
+  background: #fff;
+  border-collapse: collapse;
+  font-size: 1.4rem;
+}
+.manage__table th,
+.manage__table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+.manage__table .form__input {
+  min-width: 12rem;
+}
+.manage__actions {
+  white-space: nowrap;
+}
+
 /* Responsive  */
 img {
   max-width: 100%;
