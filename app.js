@@ -12,10 +12,10 @@ const AppError = require("./utils/AppError");
 const globalErrorHandler = require("./controllers/errorController");
 const cors = require("cors");
 const app = express();
-//Implement Cors
 app.enable("trust proxy"); //for secure https
 app.set("view engine", "pug");
 app.set("views", path.join(__dirname, "views"));
+//Implement Cors
 app.use(cors()); // Allow-control-allow-origin *(Allow simple requests (get,post));
 
 app.options("*", cors()); // another http method we need to respond to (complex request (PATCH, DELETE,PUT))
@@ -28,6 +28,7 @@ const usersRouter = require("./routes/userRoutes");
 const reviewRoute = require("./routes/reviewRoute");
 const viewRoute = require("./routes/viewRoutes");
 const bookingRoute = require("./routes/bookingRoutes");
+const bookingController = require("./controllers/bookingControllers");
 
 const cookieParser = require("cookie-parser");
 //Global middlewares
@@ -71,6 +72,17 @@ const limiter = rateLimit({
 
 app.use("/api", limiter);
 //Body parser , reading data from body into req.body
+app.use("/api", limiter);
+
+// Stripe webhook: لازم الـ body الخام
+app.post(
+  "/webhook-checkout",
+  express.raw({ type: "application/json" }),
+  bookingController.webhookCheckout,
+);
+
+//Body parser
+app.use(express.json({ limit: "10kb" }));
 app.use(express.json({ limit: "10kb" }));
 app.use(express.urlencoded({ extended: true, limit: "10kb" })); //make express take the HTML FORM DATA and put it in req.body
 app.use(cookieParser());

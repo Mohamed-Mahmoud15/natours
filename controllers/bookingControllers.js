@@ -12,7 +12,7 @@ exports.getCheckoutSession = catchAsync(async (req, res, next) => {
   //2.create checkout session
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
-    success_url: `${req.protocol}://${req.get("host")}/?tour=${req.params.tourId}&user=${req.user.id}&price=${tour.price}&alert=booking`,
+    success_url: `${req.protocol}://${req.get("host")}/?alert=booking`,
     cancel_url: `${req.protocol}://${req.get("host")}/tour/${tour.slug}`,
     customer_email: req.user.email,
     client_reference_id: req.params.tourId,
@@ -38,17 +38,42 @@ exports.getCheckoutSession = catchAsync(async (req, res, next) => {
   });
 });
 
-exports.createBookingCheckout = catchAsync(async (req, res, next) => {
-  const { tour, user, price } = req.query;
-
-  if (!tour && !user && !price) return next();
-  await Booking.create({ tour, user, price });
-
-  res.redirect("/?alert=booking"); //create a new request
-});
-
 exports.createBooking = factory.createOne(Booking);
 exports.getBooking = factory.getOne(Booking);
 exports.getAllBooking = factory.getAll(Booking);
 exports.updateBooking = factory.updateOne(Booking);
 exports.deleteBooking = factory.deleteOne(Booking);
+
+const User = require("../model/userModel");
+
+exports.webhookCheckout = catchAsync(async (req, res, next) => {
+  let event;
+  try {
+    event = stripe.webhooks.constructEvent(
+      req.body,
+      req.headers["stripe-signature"],
+      process.env.STRIPE_WEBHOOK_SECRET,
+    );
+  } catch (err) {
+    return res.status(400).send(`Webhook error: ${err.message}`);
+  }
+
+  if (event.type === "checkout.session.completed") {
+    const session = event.data.object;
+    const user = await User.findOne({ email: session.customer_email });
+
+    if (user && session.payment_status === "paid") {
+      await Booking.updateOne(
+        { stripeSessionId: session.id },
+        {
+          tour: session.client_reference_id,
+          user: user.id,
+          price: session.amount_total / 100,
+        },
+        { upsert: true },
+      );
+    }
+  }
+
+  res.status(200).json({ received: true });
+});

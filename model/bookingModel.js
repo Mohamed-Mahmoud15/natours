@@ -27,6 +27,7 @@ const bookingSchema = mongoose.Schema({
     type: Boolean,
     default: true,
   },
+  stripeSessionId: { type: String, unique: true, sparse: true },
 });
 
 bookingSchema.pre(/^find/, function () {
