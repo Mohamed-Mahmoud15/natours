@@ -13,7 +13,7 @@ const signToken = (id) => {
   });
 };
 
-const createSendToken = (user, statusCode, res) => {
+const createSendToken = (user, statusCode, res, req) => {
   const token = signToken(user._id);
   const cookieOptions = {
     expires: new Date(
@@ -21,8 +21,8 @@ const createSendToken = (user, statusCode, res) => {
     ),
     //secure: https
     httpOnly: true,
+    secure: req.secure,
   };
-  if (process.env.NODE_ENV === "production") cookieOptions.secure = true;
   res.cookie("jwt", token, cookieOptions);
 
   user.password = undefined; // delete password from output
@@ -47,7 +47,7 @@ exports.signup = catchAsync(async (req, res, next) => {
   const url = `${req.protocol}://${req.get("host")}/me`;
   await new Email(newUser, url).sendWelcome();
 
-  createSendToken(newUser, 201, res);
+  createSendToken(newUser, 201, res, req);
 });
 
 exports.logout = (req, res) => {
@@ -74,7 +74,7 @@ exports.login = catchAsync(async (req, res, next) => {
 
   //3. send token
 
-  createSendToken(user, 200, res);
+  createSendToken(user, 200, res, req);
 });
 
 // Only for renderedd pages , no erros
@@ -209,7 +209,7 @@ exports.resetPassword = catchAsync(async (req, res, next) => {
 
   //3.update changedpassword for the user
   //4.log the user in sendJWT
-  createSendToken(user, 200, res);
+  createSendToken(user, 200, res, req);
 });
 //Update password for current login users
 exports.updatePassword = catchAsync(async (req, res, next) => {
@@ -224,5 +224,5 @@ exports.updatePassword = catchAsync(async (req, res, next) => {
 
   await user.save(); //user.findByIdAndUpdate will not work as intented
   //4.log user in, sendJWT
-  createSendToken(user, 200, res);
+  createSendToken(user, 200, res, req);
 });

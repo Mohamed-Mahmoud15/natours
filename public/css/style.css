@@ -1389,3 +1389,141 @@ body {
   align-self: flex-start;
   margin-top: auto;
 }
+
+/* Responsive  */
+img {
+  max-width: 100%;
+}
+
+.card-container {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+}
+
+/* tablet */
+@media (max-width: 56.25em) {
+  html {
+    font-size: 56.25%;
+  }
+  body {
+    padding: 1.5rem;
+  }
+  .main {
+    padding: 5rem 2.5rem;
+  }
+
+  .header {
+    height: auto;
+    padding: 1.5rem;
+  }
+  .nav--tours,
+  .nav--user {
+    flex: none;
+    justify-content: center;
+  }
+
+  .section-header {
+    height: auto;
+    min-height: 50rem;
+  }
+  .header__hero {
+    position: absolute;
+    inset: 0;
+  }
+  .heading-box {
+    width: 100%;
+    top: 45%;
+  }
+  .heading-primary {
+    width: 90%;
+  }
+
+  .section-description {
+    flex-direction: column;
+  }
+  .section-description > * {
+    flex: none;
+    padding: 8rem 4rem;
+  }
+  .section-description > :first-child {
+    padding-top: 14vw;
+  }
+  .description-box .description {
+    margin-right: 0;
+  }
+
+  .section-map {
+    height: 50rem;
+  }
+
+  .cta {
+    padding: 6rem 3rem;
+    text-align: center;
+  }
+  .cta__img {
+    display: none;
+  }
+  .cta__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .user-view {
+    flex-direction: column;
+  }
+  .user-view__menu {
+    flex: none;
+  }
+  .user-view__form-container {
+    padding: 0 3rem;
+  }
+}
+
+/* mobile */
+@media (max-width: 37.5em) {
+  html {
+    font-size: 50%;
+  }
+  body {
+    padding: 0;
+  }
+  .main {
+    padding: 4rem 1.5rem;
+  }
+
+  .alert {
+    width: calc(100% - 2rem);
+    padding: 1.4rem 2rem;
+  }
+
+  .heading-primary {
+    font-size: 3.2rem;
+  }
+  .heading-box__group {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .heading-box__detail:not(:last-child) {
+    margin-right: 0;
+  }
+
+  .section-pictures {
+    flex-direction: column;
+  }
+  .picture-box__img {
+    height: 28rem;
+    padding: 0;
+  }
+
+  .section-cta {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .login-form {
+    padding: 4rem 2.5rem;
+  }
+
+  .error {
+    width: 90%;
+  }
+}

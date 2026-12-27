@@ -12,6 +12,7 @@ const AppError = require("./utils/AppError");
 const globalErrorHandler = require("./controllers/errorController");
 const app = express();
 
+app.enable("trust proxy"); //for secure https
 app.set("view engine", "pug");
 app.set("views", path.join(__dirname, "views"));
 //serving static files
@@ -85,7 +86,7 @@ app.use(
       "price",
     ],
   }),
-); 
+);
 
 app.use(compression());
 app.use(express.static(path.join(__dirname, "public")));
