@@ -1,4 +1,5 @@
 import axios from "axios";
+import { confirmDialog } from "./confirm";
 import { showAlert } from "./alerts";
 
 export const initAdmin = () => {
@@ -22,7 +23,7 @@ export const initAdmin = () => {
     });
 
     row.querySelector(".js-delete").addEventListener("click", async () => {
-      if (!window.confirm("Delete this item?")) return;
+      if (!(await confirmDialog("Delete this item?"))) return;
       try {
         await axios.delete(url);
         row.remove();
