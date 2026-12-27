@@ -10,13 +10,17 @@ const morgan = require("morgan");
 const compression = require("compression");
 const AppError = require("./utils/AppError");
 const globalErrorHandler = require("./controllers/errorController");
+const cors = require("cors");
 const app = express();
-
+//Implement Cors
 app.enable("trust proxy"); //for secure https
 app.set("view engine", "pug");
 app.set("views", path.join(__dirname, "views"));
-//serving static files
+app.use(cors()); // Allow-control-allow-origin *(Allow simple requests (get,post));
 
+app.options("*", cors()); // another http method we need to respond to (complex request (PATCH, DELETE,PUT))
+
+//serving static files
 app.set("query parser", "extended");
 
 const toursRouter = require("./routes/tourRoutes");
