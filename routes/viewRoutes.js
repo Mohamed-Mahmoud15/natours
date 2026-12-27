@@ -1,17 +1,11 @@
 const express = require("express");
 const viewController = require("../controllers/viewsController");
 const authController = require("../controllers/authControllers");
-const bookingController = require("../controllers/bookingControllers");
 const adminController = require("../controllers/adminControllers");
 
 const router = express.Router();
 router.use(viewController.alerts);
-router.get(
-  "/",
-  bookingController.createBookingCheckout,
-  authController.isLoggedIn,
-  viewController.getOverview,
-);
+router.get("/", authController.isLoggedIn, viewController.getOverview);
 
 router.get(
   "/manage/:resource",
