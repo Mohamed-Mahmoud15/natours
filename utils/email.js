@@ -30,6 +30,7 @@ module.exports = class Email {
           user: process.env.EMAIL_USERNAME,
           pass: process.env.EMAIL_PASSWORD,
         },
+        connectionTimeout: 10000,
       });
     }
   }
