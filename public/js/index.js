@@ -37,19 +37,31 @@ if (loginForm) {
 if (logoutBtn) logoutBtn.addEventListener("click", logout);
 
 if (userDataForm) {
-  userDataForm.addEventListener("submit", (e) => {
+  const photoInput = document.getElementById("photo");
+  const userPhoto = document.querySelector(".form__user-photo");
+  const navPhoto = document.querySelector(".nav__user-img");
+
+  photoInput.addEventListener("change", () => {
+    const file = photoInput.files[0];
+    if (file) userPhoto.src = URL.createObjectURL(file);
+  });
+
+  userDataForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const form = new FormData();
-    const photo = document.getElementById("photo").files[0];
-
     form.append("name", document.getElementById("name").value);
     form.append("email", document.getElementById("email").value);
+    if (photoInput.files[0]) form.append("photo", photoInput.files[0]);
 
-    if (photo) form.append("photo", photo);
-    updateSettings(form, "data");
+    const user = await updateSettings(form, "data");
+
+    if (user?.photo) {
+      const src = `/img/users/${user.photo}`;
+      userPhoto.src = src;
+      if (navPhoto) navPhoto.src = src;
+    }
   });
 }
-
 if (userPwForm) {
   userPwForm.addEventListener("submit", (e) => {
     e.preventDefault();

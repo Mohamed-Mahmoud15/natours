@@ -1,7 +1,6 @@
-/* eslint-disable  */
 import axios from "axios";
-import { showAlret } from "./alerts";
-//type is either pw or data
+import { showAlert } from "./alerts";
+
 export const updateSettings = async (data, type) => {
   try {
     const url =
@@ -9,17 +8,20 @@ export const updateSettings = async (data, type) => {
         ? "/api/v1/users/updateMyPassword"
         : "/api/v1/users/updateMe";
 
-    const res = await axios({
-      method: "PATCH",
-      url,
-      data,
-    });
+    const res = await axios({ method: "PATCH", url, data });
 
     if (res.data.status === "success") {
-      showAlret("success", `${type.toUpperCase()} updated successfully!`);
-      window.setTimeout(() => location.reload(), 1000);
+      const message =
+        type === "password"
+          ? "Password updated successfully!"
+          : data.has("photo")
+            ? "Photo updated successfully!"
+            : "Data updated successfully!";
+
+      showAlert("success", message);
+      return res.data.data?.user;
     }
   } catch (err) {
-    showAlret("error", err.response.data.message);
+    showAlert("error", err.response?.data?.message || err.message);
   }
 };
