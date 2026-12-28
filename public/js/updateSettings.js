@@ -19,9 +19,9 @@ export const updateSettings = async (data, type) => {
             : "Data updated successfully!";
 
       showAlert("success", message);
-      return res.data.data?.user;
+      return res.data.data.user;
     }
   } catch (err) {
-    showAlert("error", err.response?.data?.message || err.message);
+    showAlert("error", err.response.data.message || err.message);
   }
 };

@@ -55,7 +55,7 @@ if (userDataForm) {
 
     const user = await updateSettings(form, "data");
 
-    if (user?.photo) {
+    if (user.photo) {
       const src = `/img/users/${user.photo}`;
       userPhoto.src = src;
       if (navPhoto) navPhoto.src = src;
