@@ -14,6 +14,7 @@ const cors = require("cors");
 const app = express();
 
 app.set("trust proxy", 1);
+app.set("view engine", "pug");
 app.set("views", path.join(__dirname, "views"));
 //Implement Cors
 app.use(cors()); // Allow-control-allow-origin *(Allow simple requests (get,post));
