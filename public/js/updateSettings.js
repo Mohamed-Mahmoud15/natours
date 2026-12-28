@@ -19,6 +19,9 @@ export const updateSettings = async (data, type) => {
             : "Data updated successfully!";
 
       showAlert("success", message);
+      setTimeout(() => {
+        window.location.reload();
+      }, 1500);
       return res.data.data.user;
     }
   } catch (err) {
