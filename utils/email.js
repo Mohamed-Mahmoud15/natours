@@ -21,7 +21,6 @@ module.exports = class Email {
           pass: process.env.SENDGRID_API_KEY,
         },
       });
-      
     } else {
       return nodemailer.createTransport({
         host: process.env.EMAIL_HOST,
@@ -59,7 +58,7 @@ module.exports = class Email {
   }
   //specfic emails
   async sendWelcome() {
-    await this.send("Welcome", "Welcome to the Natours Family!");
+    await this.send("welcome", "Welcome to the Natours Family!");
   }
 
   async sendPasswordReset() {
