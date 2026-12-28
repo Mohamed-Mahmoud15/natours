@@ -1,5 +1,6 @@
 /*eslint-disable */
 const nodemailer = require("nodemailer");
+const sgMail = require("@sendgrid/mail");
 const pug = require("pug");
 const htmlToText = require("html-to-text");
 
@@ -55,7 +56,15 @@ module.exports = class Email {
     };
 
     //3.create a transport and send email
-    await this.newTransport().sendMail(mailOptions);
+    if (process.env.NODE_ENV === "production") {
+      sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+      await sgMail.send({
+        ...mailOptions,
+        from: { name: "mohamed", email: process.env.EMAIL_FROM },
+      });
+    } else {
+      await this.newTransport().sendMail(mailOptions);
+    }
   }
   //specfic emails
   async sendWelcome() {

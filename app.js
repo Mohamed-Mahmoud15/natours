@@ -12,8 +12,8 @@ const AppError = require("./utils/AppError");
 const globalErrorHandler = require("./controllers/errorController");
 const cors = require("cors");
 const app = express();
-app.enable("trust proxy"); //for secure https
-app.set("view engine", "pug");
+
+app.set("trust proxy", 1);
 app.set("views", path.join(__dirname, "views"));
 //Implement Cors
 app.use(cors()); // Allow-control-allow-origin *(Allow simple requests (get,post));
@@ -66,7 +66,7 @@ if (process.env.NODE_ENV === "development") app.use(morgan("dev"));
 //3. limit request from same api
 const limiter = rateLimit({
   max: 100,
-  windowM: 60 * 60 * 1000, // allow 100 request in one hour
+  windowMs: 60 * 60 * 1000, // allow 100 request in one hour
   message: "Too many request from this ip please try again in an hour!",
 });
 
